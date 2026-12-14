@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UMBRA: El pacto de las sombras</title>
+  <style>
+    @font-face { font-family: 'Press Start 2P'; src: url('public/assets/fonts/press-start-2p-latin-400-normal.woff2') format('woff2'); font-display: block; }
+    html, body { margin: 0; height: 100%; background: #07040c; overflow: hidden; }
+    #game { width: 100vw; height: 100vh; display: flex; align-items: center; justify-content: center; }
+    canvas { image-rendering: pixelated; image-rendering: crisp-edges; }
+    #aviso { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; color: #f2e4c4;
+             font: 12px/1.6 monospace; text-align: center; padding: 24px; background: #07040c; }
+  </style>
+</head>
+<body>
+  <div id="game"></div>
+  <div id="aviso"></div>
+  <script src="public/lib/phaser.min.js"></script>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

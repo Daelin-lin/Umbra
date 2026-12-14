@@ -1,137 +1,41 @@
-// Sprites pixel art generados por código (placeholders coherentes y REEMPLAZABLES).
-// Hojas de personaje: Nira 36x51, Teo 16x24 por cuadro, 4 columnas x 4 filas.
-//   columnas: 0 reposo · 1 paso A · 2 paso B · 3 reposo (respiración)
-//   filas:    0 abajo  · 1 izquierda · 2 derecha · 3 arriba
-// Entidad: 32x32 por cuadro, 2 cuadros (animación de reposo) por etapa.
-import { drawNira } from './Nira.js';
+import { drawSibling } from './Nira.js';
 import { makeCanvas, r, px, rng, drawMap } from './Pixel.js';
 import { ICONS } from '../data/memories.js';
 
-// ——— aspectos de los personajes (de las hojas de diseño de UMBRA) ———
-export const NIRA = { top: 3, body: 6, legs: 4, skin: '#e8b894', skinSh: '#c98f6b', hair: '#2a1f3d', hairHi: '#4d3a78', eye: '#9b6bff', eyeDark: '#3a2060',
-  jacket: '#4b5a3a', jacketSh: '#36422a', jacketHi: '#62744a', shirt: '#6b5a48', pants: '#2f3748', pantsSh: '#222a39', shoe: '#8c7a66', sole: '#e8dcc8',
-  pack: '#6b4f33', packSh: '#4d3822', ponytail: true, scarf: null, rip: true, spikes: false };
-export const TEO = { top: 7, body: 4, legs: 2, skin: '#f0c4a0', skinSh: '#d19b78', hair: '#5a3b26', hairHi: '#7a5538', eye: '#4a2f1d', eyeDark: '#2a180e',
-  jacket: '#9aa1ae', jacketSh: '#737a88', jacketHi: '#b7bdc9', shirt: '#d9c7a0', pants: '#555b6c', pantsSh: '#3f4453', shoe: '#6b5d4e', sole: '#d8ccb8',
-  pack: null, ponytail: false, scarf: '#b08a5e', scarfSh: '#8a6a44', rip: false, spikes: true };
-
-const MARK = ['#7c4dff', '#b388ff'];
-
-function leg(g, L, x, ly, lh, raise) {
-  r(g, x, ly, 3, lh - raise, L.pants);
-  r(g, x === 5 ? 7 : 8, ly, 1, lh - raise, L.pantsSh);
-  const sx = x === 5 ? 4 : 8;
-  r(g, sx, ly + lh - raise, 4, 1, L.shoe);
-  r(g, sx, ly + lh + 1 - raise, 4, 1, L.sole);
-}
-
-function drawMark(g, armX, top, alen, level) {
-  if (!level) return;
-  const hy = top + alen, P = (x, y, i = 0) => px(g, x, y, MARK[i]);
-  P(armX, hy, 1); P(armX + 1, hy, 0);
-  if (level >= 2) { P(armX + 1, hy - 1, 1); P(armX + 1, hy - 2, 0); P(armX, hy - 2, 0); }
-  if (level >= 3) { P(armX, hy - 3, 1); P(armX + 1, hy - 3, 0); P(armX + 1, hy - 4, 1); }
-  if (level >= 4) { P(armX, top, 1); P(armX + 1, top, 0); P(armX + 1, top - 1, 1); P(armX + (armX < 6 ? 2 : -1), top - 1, 0); }
-}
-
-function head(g, L, hy, view) {
-  if (L.spikes) { r(g, 5, hy - 1, 2, 1, L.hair); r(g, 8, hy - 1, 3, 1, L.hair); px(g, 4, hy, L.hair); }
-  r(g, 5, hy, 6, 1, L.hair);
-  r(g, 4, hy + 1, 8, view === 'back' ? 8 : 1, L.hair);
-  if (view === 'front') {
-    r(g, 3, hy + 2, 10, 2, L.hair);
-    r(g, 4, hy + 4, 8, 5, L.skin); r(g, 3, hy + 4, 1, 4, L.hair); r(g, 12, hy + 4, 1, 4, L.hair);
-    r(g, 4, hy + 4, 3, 1, L.hair); r(g, 9, hy + 4, 3, 1, L.hair); r(g, 6, hy + 1, 3, 1, L.hairHi);
-    [5, 9].forEach(x => { r(g, x, hy + 5, 2, 1, L.eyeDark); r(g, x, hy + 6, 2, 1, L.eye); px(g, x, hy + 6, '#e6d6ff'); });
-    px(g, 7, hy + 8, L.skinSh); px(g, 8, hy + 8, L.skinSh); px(g, 4, hy + 7, '#d98a8a'); px(g, 11, hy + 7, '#d98a8a');
-    r(g, 5, hy + 9, 6, 1, L.skinSh);
-  } else if (view === 'back') {
-    r(g, 3, hy + 3, 10, 5, L.hair); r(g, 6, hy + 2, 3, 1, L.hairHi); r(g, 5, hy + 8, 6, 1, L.hairHi);
-  } else { // left
-    r(g, 4, hy + 2, 9, 2, L.hair);
-    r(g, 4, hy + 4, 6, 5, L.skin); r(g, 10, hy + 4, 3, 4, L.hair); r(g, 4, hy + 4, 4, 1, L.hair); r(g, 6, hy + 1, 3, 1, L.hairHi);
-    r(g, 5, hy + 5, 1, 1, L.eyeDark); r(g, 5, hy + 6, 1, 1, L.eye); px(g, 5, hy + 6, '#e6d6ff'); px(g, 3, hy + 7, L.skinSh); px(g, 5, hy + 8, L.skinSh); px(g, 4, hy + 7, '#d98a8a');
-    r(g, 5, hy + 9, 5, 1, L.skinSh);
-  }
-}
-
-function drawJacket(g, L, front, by, ly, alen) {
-  if (front) {
-    if (L.rip) { px(g, 6, ly + 2, L.skin); px(g, 6, ly + 3, L.skinSh); }
-    r(g, 4, by, 8, ly - by, L.jacket); r(g, 4, by, 8, 1, L.jacketHi);
-    if (L.scarf) { r(g, 4, by, 8, 2, L.scarf); r(g, 9, by + 2, 2, 3, L.scarf); r(g, 9, by + 4, 2, 1, L.scarfSh); } else r(g, 7, by, 2, 2, L.shirt);
-    r(g, 8, by + 2, 1, ly - by - 2, L.jacketSh); r(g, 4, ly - 1, 8, 1, L.jacketSh);
-    if (L.pack) { r(g, 4, by + 1, 1, alen, L.packSh); r(g, 11, by + 1, 1, alen, L.packSh); }
-  } else {
-    r(g, 4, by, 8, ly - by, L.jacket); r(g, 4, ly - 1, 8, 1, L.jacketSh);
-    if (L.pack) { r(g, 5, by + 1, 6, ly - by - 3, L.pack); r(g, 5, ly - 3, 6, 1, L.packSh); r(g, 7, by + 1, 2, 1, L.packSh); }
-    else if (L.scarf) r(g, 4, by, 8, 2, L.scarf);
-  }
-}
-
-function drawHumanHead(g, L, hy, front) {
-  head(g, L, hy, front ? 'front' : 'back');
-  if (!front && L.ponytail) { r(g, 7, hy + 5, 2, 8, L.hair); r(g, 8, hy + 6, 1, 5, L.hairHi); }
-}
-
-export function drawHuman(g, L, dir, frame, mark = 0) {
-  const sw = [0, 1, -1, 0][frame]; // reposo, paso izquierdo, paso derecho, respiración
-  const leftLift = Math.max(sw, 0), rightLift = Math.max(-sw, 0);
-  const hy = L.top + Number(frame === 3), by = hy + 9, ly = L.top + 9 + L.body, lh = L.legs;
-  const alen = ly - by - 2;
-  if (['left', 'right'].includes(dir)) return drawProfile(g, L, hy, by, ly, sw, alen, mark);
-  const front = dir === 'down';
-  if (front && L.ponytail) { r(g, 1, hy + 3, 2, 7, L.hair); r(g, 1, hy + 4, 1, 4, L.hairHi); }
-  leg(g, L, 5, ly, lh, leftLift);
-  leg(g, L, 8, ly, lh, rightLift);
-  drawJacket(g, L, front, by, ly, alen);
-  const aL = by + 1 + leftLift, aR = by + 1 + rightLift;
-  r(g, 2, aL, 2, alen, L.jacket); r(g, 2, aL + alen, 2, 1, L.skin);
-  r(g, 12, aR, 2, alen, L.jacket); r(g, 12, aR + alen, 2, 1, L.skin);
-  if (front) { px(g, 2, aL, L.jacketHi); px(g, 12, aR, L.jacketHi); }
-  drawHumanHead(g, L, hy, front);
-  if (front) drawMark(g, 12, aR, alen, mark);
-  else drawMark(g, 2, aL, alen, mark);
-}
-
-function drawProfile(g, L, hy, by, ly, sw, alen, mark) {
-  const lh = L.legs;
-  if (L.pack) { r(g, 10, by + 1, 3, ly - by - 3, L.pack); r(g, 12, by + 1, 1, ly - by - 3, L.packSh); }
-  if (L.ponytail) { const tx = 12 + Math.max(0, sw); r(g, tx, hy + 3, 2, 8, L.hair); r(g, tx + 1, hy + 4, 1, 5, L.hairHi); }
-  // piernas
-  if (sw === 0) { r(g, 6, ly, 3, lh, L.pants); r(g, 5, ly + lh, 5, 1, L.shoe); r(g, 5, ly + lh + 1, 5, 1, L.sole); if (L.rip) px(g, 7, ly + 2, L.skin); }
-  else {
-    const f = sw > 0 ? 3 : 6, b = sw > 0 ? 8 : 4;
-    r(g, b, ly, 3, lh - 1, L.pantsSh); r(g, b - 1, ly + lh - 1, 4, 1, L.shoe); r(g, b - 1, ly + lh, 4, 1, L.sole);
-    r(g, f + 1, ly, 3, lh, L.pants); r(g, f, ly + lh, 5, 1, L.shoe); r(g, f, ly + lh + 1, 5, 1, L.sole);
-  }
-  r(g, 5, by, 6, ly - by, L.jacket); r(g, 5, by, 6, 1, L.jacketHi); r(g, 5, ly - 1, 6, 1, L.jacketSh);
-  if (L.scarf) r(g, 5, by, 6, 2, L.scarf);
-  const ax = 6 + sw, ay = by + 1;
-  r(g, ax, ay, 3, alen, L.jacketHi); r(g, ax, ay + alen, 3, 1, L.skin);
-  head(g, L, hy, 'left');
-  drawMark(g, ax + 1, ay, alen, mark);
-}
-
+export const NIRA = { width: 36, height: 51 };
+export const TEO = { width: 30, height: 42 };
 const DIRS = ['down', 'left', 'right', 'up'];
-// Los cuadros externos mantienen el tamaño declarado en el manifiesto.
-export function buildHumanSheet(scene, key, L, mark = 0) {
+// Los primeros 16 cuadros son compatibles con las hojas externas de cuatro filas.
+const profiles = { left: 16, right: 24 };
+
+function paintFrame(g, actor, dir, frame, index, mark) {
+  const { width, height } = actor;
+  const [source, ctx] = makeCanvas(24, 34);
+  const [legs, feet] = makeCanvas(24, 34);
+  const bob = drawSibling(ctx, dir, frame, mark, actor === TEO, feet);
+  g.save();
+  g.translate((index % 4) * width, Math.floor(index / 4) * height);
+  if (dir === 'right') {
+    g.translate(width, 0);
+    g.scale(-1, 1);
+  }
+  // Mover el torso después de escalar evita que los ojos cambien de tamaño entre pasos.
+  g.drawImage(legs, 0, 0, width, height);
+  g.drawImage(source, 0, bob, width, height);
+  g.restore();
+}
+
+export function buildHumanSheet(scene, key, actor, mark = 0) {
   if (scene.textures.exists(key)) return;
-  const [w, h] = L === NIRA ? [24, 34] : [16, 24];
-  // Escalar una vez al preparar las texturas mantiene la física en píxeles del mundo.
-  const scale = L === NIRA ? 1.5 : 1;
-  const [c, g] = makeCanvas(w * 4 * scale, h * 4 * scale);
-  g.scale(scale, scale);
+  const { width, height } = actor;
+  const [sheet, g] = makeCanvas(width * 4, height * 8);
   DIRS.forEach((dir, row) => {
-    for (let f = 0; f < 4; f++) {
-      const [fc, fg] = makeCanvas(w, h);
-      if (L === NIRA) drawNira(fg, dir, f, mark);
-      else drawHuman(fg, L, dir, f, mark);
-      if (dir === 'right') { g.save(); g.translate((f + 1) * w, row * h); g.scale(-1, 1); g.drawImage(fc, 0, 0); g.restore(); }
-      else g.drawImage(fc, f * w, row * h);
-    }
+    for (let f = 0; f < 4; f++) paintFrame(g, actor, dir, f, row * 4 + f, mark);
   });
-  addSheet(scene, key, c, w * scale, h * scale, 16);
+  for (const [dir, start] of Object.entries(profiles)) {
+    for (let f = 0; f < 8; f++) paintFrame(g, actor, dir, f + 4, start + f, mark);
+  }
+  addSheet(scene, key, sheet, width, height, 32);
 }
 
 export function addSheet(scene, key, canvas, fw, fh, count) {
@@ -142,8 +46,21 @@ export function addSheet(scene, key, canvas, fw, fh, count) {
 }
 
 export function ensureHumanAnims(scene, key) {
-  const a = scene.anims, mk = (name, frames, fr) => { const k = `${key}_${name}`; if (!a.exists(k)) a.create({ key: k, frames: frames.map(f => ({ key, frame: f })), frameRate: fr, repeat: -1 }); };
-  DIRS.forEach((d, row) => { const b = row * 4; mk(`walk_${d}`, [b + 1, b, b + 2, b], 8); mk(`idle_${d}`, [b, b + 3], 2); });
+  const create = (name, frames, frameRate) => {
+    const id = key + '_' + name;
+    if (scene.anims.exists(id)) return;
+    scene.anims.create({ key: id, frames: frames.map(frame => ({ key, frame })), frameRate, repeat: -1 });
+  };
+  const extended = scene.textures.get(key).has(31);
+  DIRS.forEach((dir, row) => {
+    const b = row * 4;
+    const start = profiles[dir];
+    if (extended && start) {
+      const rate = key === 'brother_gen' ? 20 : 16;
+      create('walk_' + dir, Array.from({ length: 8 }, (_, i) => start + i), rate);
+    } else create('walk_' + dir, [b + 1, b, b + 2, b], 8);
+    create('idle_' + dir, [b, b + 3], 2);
+  });
 }
 
 // ——— La entidad: 5 etapas, 2 cuadros de 32x32 ———
@@ -183,20 +100,23 @@ export function drawEntity(g, stage, frame) {
 }
 
 function drawDouble(g, partial, frame) {
-  const L = Object.assign({}, NIRA);
-  if (partial) Object.assign(L, { skin: '#a897b8', skinSh: '#7e6c92', hair: '#0e0818', hairHi: '#2a1a50', jacket: '#242c20', jacketSh: '#161c14', jacketHi: '#33402c', pack: '#2a1f18', packSh: '#1a130e', eye: '#f4e6ff', eyeDark: '#7c4dff' });
-  else Object.assign(L, { eye: '#d8b8ff', eyeDark: '#7c4dff' });
-  const [fc, fg] = makeCanvas(16, 24); drawHuman(fg, L, 'down', frame ? 3 : 0, partial ? 4 : 2);
-  g.drawImage(fc, 8, 8);
+  const [source, ctx] = makeCanvas(24, 34);
+  const [legs, feet] = makeCanvas(24, 34);
+  const bob = drawSibling(ctx, 'down', frame ? 3 : 0, partial ? 4 : 2, false, feet);
+  g.drawImage(legs, 0, 0, NIRA.width, NIRA.height);
+  g.drawImage(source, 0, bob, NIRA.width, NIRA.height);
+  g.globalCompositeOperation = 'source-atop';
+  r(g, 0, 0, NIRA.width, NIRA.height, partial ? 'rgba(22,8,46,0.56)' : 'rgba(66,24,92,0.18)');
+  g.globalCompositeOperation = 'source-over';
+  for (const x of [12, 21]) {
+    r(g, x - 1, 14 + bob, 5, 5, 'rgba(124,77,255,0.45)');
+    r(g, x, 15 + bob, 3, 3, partial ? '#fff' : '#e8d4ff');
+  }
   const rnd = rng(77 + frame);
-  // humo en los bordes
-  for (let i = 0; i < (partial ? 34 : 14); i++) { const x = 4 + rnd() * 24, y = 8 + rnd() * 24; if (rnd() < 0.5) px(g, x, y, rnd() < 0.5 ? '#4a2a86' : '#1c1030'); }
-  // ojos brillantes
-  const hy = 8 + NIRA.top + frame;
-  [[13, hy + 5], [17, hy + 5]].forEach(([x, y]) => { r(g, x, y, 2, 2, partial ? '#f4e6ff' : '#e0c8ff'); r(g, x - 1, y - 1, 4, 4, partial ? 'rgba(124,77,255,0.45)' : 'rgba(124,77,255,0.18)'); r(g, x, y, 2, 2, partial ? '#fff' : '#e8d4ff'); });
-  if (partial) { r(g, 14, 8 + 24 - 2, 4, 2, '#1c1030'); }
-  // sombra bajo los pies que se arrastra
-  r(g, 8, 31, 16, 1, 'rgba(10,6,16,0.8)');
+  for (let i = 0; i < (partial ? 34 : 14); i++) {
+    px(g, rnd() * 35, rnd() * 50, rnd() < 0.5 ? '#4a2a86' : '#1c1030');
+  }
+  r(g, 6, 50, 24, 1, 'rgba(10,6,16,0.8)');
 }
 
 export function buildEntitySheets(scene) {
@@ -204,9 +124,10 @@ export function buildEntitySheets(scene) {
     const key = `entity_s${s}`;
     const custom = scene.textures.exists(key);
     if (!custom) {
-      const [c, g] = makeCanvas(64, 32);
-      for (let f = 0; f < 2; f++) { const [fc, fg] = makeCanvas(32, 32); drawEntity(fg, s, f); g.drawImage(fc, f * 32, 0); }
-      addSheet(scene, key, c, 32, 32, 2);
+      const { width, height } = s >= 3 ? NIRA : { width: 32, height: 32 };
+      const [c, g] = makeCanvas(width * 2, height);
+      for (let f = 0; f < 2; f++) { const [fc, fg] = makeCanvas(width, height); drawEntity(fg, s, f); g.drawImage(fc, f * width, 0); }
+      addSheet(scene, key, c, width, height, 2);
     }
     scene.anims.create({ key: `${key}_idle`, frames: [{ key, frame: 0 }, { key, frame: 1 }], frameRate: !custom && s === 0 ? 3 : 2, repeat: -1 });
   }

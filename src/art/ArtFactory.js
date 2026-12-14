@@ -1,3 +1,4 @@
+import { drawTeoHead } from './Nira.js';
 // Fondos, props y texturas de efectos generados por código (reemplazables vía manifest.json).
 import { makeCanvas, r, px, rng, mix, vgrad, fillPoly, fillCircle } from './Pixel.js';
 
@@ -85,8 +86,10 @@ function drawHome() {
 
 function bedTeo() {
   const [c, g] = makeCanvas(40, 44);
-  r(g, 6, 0, 28, 14, '#efe6d0'); r(g, 12, 3, 16, 12, '#f0c4a0'); r(g, 11, 1, 18, 7, '#5a3b26'); r(g, 9, 6, 4, 5, '#5a3b26'); r(g, 27, 6, 4, 5, '#5a3b26');
-  r(g, 15, 9, 3, 2, '#2a180e'); r(g, 22, 9, 3, 2, '#2a180e'); r(g, 18, 13, 4, 1, '#d19b78'); r(g, 13, 12, 3, 1, '#e08a8a'); r(g, 24, 12, 3, 1, '#e08a8a');
+  r(g, 6, 0, 28, 16, '#efe6d0');
+  const [head, ctx] = makeCanvas(24, 34);
+  drawTeoHead(ctx, 'down', 1);
+  g.drawImage(head, 5, -2, 30, 42);
   r(g, 2, 16, 36, 28, '#5c8196'); r(g, 2, 16, 36, 4, '#7aa0b4'); for (let y = 24; y < 44; y += 8) r(g, 2, y, 36, 2, '#6d93a8');
   r(g, 6, 18, 8, 6, '#9aa1ae'); // brazo
   return c;

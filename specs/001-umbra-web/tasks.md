@@ -27,3 +27,4 @@ Los cuatro requisitos tienen cobertura prevista. T002 depende de la forma del es
 - [x] T014 R13 · Diseño sonoro, mezcla, pruebas de audio y entrega.
 - [x] T015 R14 · Redibujar a Nira y comprobar las cuatro orientaciones.
 - [x] T016 R15 · Escala visible en contexto y pruebas.
+- [x] T017 R16 · Continuidad de escala y movimiento de los hermanos.

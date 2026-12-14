@@ -37,3 +37,4 @@ Mejorar iluminación, movimiento, partículas y atmósfera de mapas y finales co
 Música original por escena y desenlace, respuesta a la corrupción, ambiente y pasos, diálogo legible, silencio general y control musical independiente. Conservar los once efectos, reglas, partidas y complejidad máxima 10.
 ## R14 · Nira más visible. Cuatro vistas, cinco marcas, pies en la misma línea y colisión de 8 × 5. Conservar hojas externas.
 R15 · Aumentar la altura visible de Nira junto a Teo conservando el paso entre cama y diario.
+R16 · Conservar tamaño de Nira y sus dobles, unificar a Teo acostado y de pie, mantener apoyo de los pies y cuatro vistas sin modificar las colisiones ni partidas.

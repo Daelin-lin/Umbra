@@ -48,7 +48,7 @@ export default class Entity {
   update() {
     this.phase += 0.04; const bob = Math.sin(this.phase) * (this.stage >= 3 ? 0.6 : 2);
     this.sprite.setPosition(this.x, this.y + bob); this.shadow.setPosition(this.x, this.y + 1).setScale(1.2 - bob * 0.03);
-    this.glow.setPosition(this.x, this.y - 14 + bob).setScale(1.4 + Math.sin(this.phase * 1.7) * 0.2);
+    this.glow.setPosition(this.x, this.y - this.sprite.height / 2 + bob).setScale(1.4 + Math.sin(this.phase * 1.7) * 0.2);
   }
 
   destroy() { if (!this.sprite.scene) return; this.scene.events.off('update', this.update, this); [this.sprite, this.glow, this.shadow, this.trail].forEach(o => o.destroy()); }

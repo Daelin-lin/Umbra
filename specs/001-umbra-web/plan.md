@@ -23,3 +23,4 @@ Comparar vistas de los tres mapas. Generar detalles estáticos una vez y limitar
 Activar Web Audio mediante interacción. Secuenciar con el reloj de audio y limitar capas. Verificar muestras estéreo, niveles, silencio, transiciones y recorridos. Comparar rendimiento y validar paquetes.
 R14 · Dibujar cuadros nativos de 24 × 34, anclar avisos y luces a la altura, comprobar posiciones y animaciones.
 R15 · Ampliar la hoja al generarla sin suavizado y verificar en el hogar con colisión de 8 × 5.
+R16 · Compartir dibujo por capas. Usar ocho fases de perfil y conservar numeración de hojas externas. Verificar tres finales, escenarios, geometría y ciclos de marcha.

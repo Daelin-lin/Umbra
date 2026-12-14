@@ -74,12 +74,12 @@ export default class EndingScene extends Phaser.Scene {
     } else if (name === 'mirror') {
       home(); this.T(this.add.image(350, 206, 'mirror').setOrigin(0.5, 1).setScale(2.6).setDepth(206));
       this.actor(bk, 160, 218, 'idle_right');
-      this.actor('entity_s4', 250, 222).setScale(1.2);
+      this.actor('entity_s4', 250, 222);
       this.actor('entity_s0', 350, 190).setDepth(207).setAlpha(0.9);
-      [-4, 4].forEach(dx => this.T(this.add.image(250 + dx * 1.2, 196, 'dot').setTint(0xe8d4ff).setScale(2.4, 1.6).setBlendMode(Phaser.BlendModes.ADD).setDepth(300)));
+      // Los ojos luminosos forman parte de los cuadros de la doble y siguen su respiración.
     } else if (name === 'trap') {
       this.T(this.add.image(0, 0, 'bg_sanct').setOrigin(0)); this.T(this.add.rectangle(0, 0, 480, 270, 0x6a5aa0).setOrigin(0).setBlendMode(Phaser.BlendModes.MULTIPLY).setDepth(900));
-      const e = this.actor('entity_s3', 240, 150).setScale(1.5).setDepth(200);
+      const e = this.actor('entity_s3', 240, 150).setDepth(200);
       const ring = this.T(this.add.image(240, 204, 'glow_violet').setBlendMode(Phaser.BlendModes.ADD).setScale(5, 1.6).setAlpha(0.7).setDepth(2));
       this.time.delayedCall(1600, () => { if (!e.scene) return; this.tweens.add({ targets: e, scale: 0.4, alpha: 0.6, y: 210, duration: 2400, onComplete: () => e.setTexture('entity_s0') }); this.tweens.add({ targets: ring, alpha: 0.15, duration: 2600 }); });
     } else if (name === 'smallShadow') {

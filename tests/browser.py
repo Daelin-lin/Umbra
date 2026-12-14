@@ -99,6 +99,28 @@ with sync_playwright() as p:
         return p.width===36 && p.height===51 && b.width===8 && b.height===5
             && b.offset.x===14 && b.offset.y===46 && Math.abs(b.bottom-p.y)<0.01;
     }""")
+    # Comprobar los cuadros reales, incluidas las zonas de apoyo y la estabilidad del rostro.
+    page.evaluate("""()=>{
+        for(const key of ['brother_gen', ...[0,1,2,3,4].map(n=>'protagonist_m'+n)]){
+            const tex=UMBRA.textures.get(key);
+            const ctx=tex.getSourceImage().getContext('2d');
+            for(const dir of ['left','right']){
+                const clip=UMBRA.anims.get(key+'_walk_'+dir);
+                if(clip.frames.length!==8) throw Error('Ciclo lateral incompleto')
+                const faces=new Set(), steps=new Set();
+                for(const {frame:f} of clip.frames){
+                    const {cutX:x,cutY:y,width:w,height:h}=f;
+                    const pixels=ctx.getImageData(x,y,w,h).data;
+                    const top=Math.floor(pixels.findIndex((v,i)=>i%4===3 && v>0)/(4*w));
+                    const contact=pixels.slice(-4*w).some((v,i)=>i%4===3 && v>0);
+                    if(!contact || top<0 || top>3) throw Error('Apoyo o altura incorrectos')
+                    faces.add(ctx.getImageData(x+Math.floor(w/3),y+top,Math.floor(w/3),Math.floor(h/3)).data.join())
+                    steps.add(pixels.slice(-4*w*8).join())
+                }
+                if(faces.size!==1 || steps.size!==8) throw Error(key+' '+dir+' caras '+faces.size+' pasos '+steps.size)
+            }
+        }
+    }""")
     page.keyboard.press("t")
     wait_until("sound.ready && sound.dialogue && sound.theme==='Home'")
     wait_until("UMBRA_STATE.world.ui.instant && !UMBRA_STATE.world.ui.typing")
@@ -234,6 +256,12 @@ with sync_playwright() as p:
             const fx=ending.fx.bind(ending)
             ending.fx=async name=>{
                 await fx(name)
+                for(const actor of ending.tab) {
+                    const key=actor.texture?.key
+                    if(key==='brother_gen' && actor.displayHeight!==42) throw Error('Escala de Teo')
+                    if((key?.startsWith('protagonist_m') || key==='entity_s4') && actor.displayHeight!==51)
+                        throw Error('Escala de Nira o su doble')
+                }
                 if(name!=='home') return
                 const sprites=ending.tab.filter(o=>o.groundShadow)
                 if(!sprites.length || sprites.some(o=>o.x!==o.groundShadow.x)) throw Error('Sombra desfasada')

@@ -182,9 +182,9 @@ test('el objetivo habilitado más cercano gana y el límite se excluye', async (
   assert.equal(w.nearest([{ ...edge, r: 8 }, near, { ...near, y: 0, enabled: () => false }]), near);
 });
 import { createHash } from 'node:crypto';
-import { drawHuman, NIRA, TEO } from '../src/art/SpriteFactory.js';
+import { ensureHumanAnims, NIRA, TEO } from '../src/art/SpriteFactory.js';
 
-test('dibujos de los personajes idénticos a la primera entrega', () => {
+test('regresión visual de los hermanos y las cinco marcas', () => {
   const hash = createHash('sha256');
   const canvas = {
     fillRect(...rect) {
@@ -193,12 +193,12 @@ test('dibujos de los personajes idénticos a la primera entrega', () => {
   };
   for (const character of [NIRA, TEO]) {
     for (const dir of ['down', 'up', 'left']) {
-      for (let frame = 0; frame < 4; frame++) {
-        for (let mark = 0; mark <= 4; mark++) drawHuman(canvas, character, dir, frame, mark);
+      for (let frame = 0; frame < (dir === 'left' ? 12 : 4); frame++) {
+        for (let mark = 0; mark <= 4; mark++) drawSibling(canvas, dir, frame, mark, character === TEO);
       }
     }
   }
-  assert.equal(hash.digest('hex'), 'd3366061189dee95edbbdb0e2c3ce7ef86b7754d20d3834c3ff7bd15360b8c97');
+  assert.equal(hash.digest('hex'), 'b200f4c061ddc6a4a221c473288dba1ef9e88944add499beeadd3dcd26e94889');
 });
 
 test('movimiento cardinal, prioridad y bloqueo en los 256 estados del teclado', async () => {
@@ -776,11 +776,37 @@ test('Los pasos dependen del desplazamiento y se reinician al detenerse', async 
   assert.deepEqual(events, ['tono', 'superficie']);
 });
 
-import { drawNira } from '../src/art/Nira.js';
+import { drawSibling } from '../src/art/Nira.js';
 
-test('Nira mantiene los pies en el suelo y la marca visible en sus 80 cuadros', () => {
+test('Las hojas generadas alternan ocho fases y las externas conservan cuatro', () => {
+  for (const extended of [false, true]) {
+    const clips = new Map();
+    const scene = {
+      textures: { get: () => ({ has: (i) => extended && i === 31 }) },
+      anims: {
+        exists: () => false,
+        create: (cfg) =>
+          clips.set(
+            cfg.key,
+            cfg.frames.map((f) => f.frame),
+          ),
+      },
+    };
+    ensureHumanAnims(scene, 'brother_gen');
+    for (const [dir, start] of [
+      ['left', 16],
+      ['right', 24],
+    ]) {
+      const frames = clips.get('brother_gen_walk_' + dir);
+      const old = start === 16 ? [5, 4, 6, 4] : [9, 8, 10, 8];
+      assert.deepEqual(frames, extended ? Array.from({ length: 8 }, (_, i) => start + i) : old);
+    }
+  }
+});
+
+test('Nira mantiene los pies en el suelo y la marca visible en sus 160 cuadros', () => {
   for (const dir of ['down', 'left', 'right', 'up']) {
-    for (let frame = 0; frame < 4; frame++) {
+    for (let frame = 0; frame < (['left', 'right'].includes(dir) ? 12 : 4); frame++) {
       for (let level = 0; level <= 4; level++) {
         const pixels = new Map();
         const g = {
@@ -790,7 +816,7 @@ test('Nira mantiene los pies en el suelo y la marca visible en sus 80 cuadros', 
               for (let j = 0; j < h; j++) pixels.set((y + j) * 24 + x + i, this.fillStyle);
           },
         };
-        drawNira(g, dir, frame, level);
+        drawSibling(g, dir, frame, level);
         assert.equal(Math.floor(Math.max(...pixels.keys()) / 24), 33);
         assert.equal(
           [...pixels.values()].filter((c) => c === '#be93ff' || c === '#8745ff').length,

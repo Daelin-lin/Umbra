@@ -172,6 +172,10 @@ La nana de Teo cambia según el capítulo. Escucha el bosque antes y después de
 
 Consulta las [pruebas de sonido](docs/hackathon-guide.md#décima-pasada).
  
-## 18. Perspectivas de Nira
+## 18. Nira y Teo en movimiento
 
-La hoja generada de Nira mide 144 × 204 con cuadros de 36 × 51. El dibujo base de 24 × 34 se amplía al 150 % sin suavizado durante la carga. Las medidas de la tabla de sustitución se conservan para las hojas externas antiguas. Para usar una hoja nueva cambia frameWidth y frameHeight en el manifiesto. La colisión sigue centrada al pie y mide 8 × 5. Se verificaron los 80 cuadros en Node (38 pruebas en total), los tres finales en Chrome y Edge y la complejidad máxima de 10.
+Nira y sus dobles usan cuadros de 36 × 51 píxeles. Teo usa cuadros de 30 × 42 y el mismo rostro en la cama y de pie. Las hojas generadas tienen cuatro columnas y ocho filas. Los primeros 16 cuadros mantienen el orden original. Los cuadros 16 a 23 corresponden al perfil izquierdo y los cuadros 24 a 31 al derecho. Las hojas externas de 16 cuadros conservan su animación anterior.
+
+La caminata lateral alterna apoyo, impulso y elevación de cada pie. El torso se desplaza un píxel después de escalarlo para estabilizar el rostro. La colisión sigue centrada en los pies y mide 8 × 5.
+
+Las pruebas de navegador comprueban las alturas en los finales y los ocho pasos de cada perfil en los cinco niveles de marca y en Teo. También verifican el contacto con el suelo y la estabilidad de la cara.

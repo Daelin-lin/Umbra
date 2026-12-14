@@ -1,0 +1,12 @@
+{
+  "name": "umbra-el-pacto-de-las-sombras",
+  "version": "1.0.0",
+  "description": "UMBRA: El pacto de las sombras — demo jugable RPG 2D (Phaser 3)",
+  "private": true,
+  "scripts": {
+    "start": "python -m http.server 8081 --bind 127.0.0.1",
+    "test": "node --test"
+  },
+  "type": "module"
+}
+

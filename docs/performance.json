@@ -1,0 +1,72 @@
+{
+  "cuarta": [
+    {
+      "coldMs": 1866.3999999985099,
+      "resources": 29,
+      "idle": 173.89999999850988,
+      "moving": 98.69999999552965,
+      "heap": 6228176,
+      "trail": {
+        "retained": 70,
+        "created": 4000
+      }
+    },
+    {
+      "coldMs": 734.2000000029802,
+      "resources": 28,
+      "idle": 143.5,
+      "moving": 93.10000000149012,
+      "heap": 6150128,
+      "trail": {
+        "retained": 70,
+        "created": 4000
+      }
+    },
+    {
+      "coldMs": 725.3999999985099,
+      "resources": 28,
+      "idle": 151.89999999850988,
+      "moving": 90.20000000298023,
+      "heap": 6169112,
+      "trail": {
+        "retained": 70,
+        "created": 4000
+      }
+    }
+  ],
+  "quinta": [
+    {
+      "coldMs": 1846.6000000014901,
+      "resources": 29,
+      "idle": 3.5,
+      "moving": 4.800000004470348,
+      "heap": 6148128,
+      "trail": {
+        "retained": 48,
+        "created": 0
+      }
+    },
+    {
+      "coldMs": 849,
+      "resources": 28,
+      "idle": 2.600000001490116,
+      "moving": 3.2000000029802322,
+      "heap": 5895824,
+      "trail": {
+        "retained": 48,
+        "created": 0
+      }
+    },
+    {
+      "coldMs": 679.2000000029802,
+      "resources": 28,
+      "idle": 1.5,
+      "moving": 3.2000000029802322,
+      "heap": 5955084,
+      "trail": {
+        "retained": 48,
+        "created": 0
+      }
+    }
+  ]
+}

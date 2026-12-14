@@ -1,0 +1,5 @@
+{
+  "javascript": {"globals": ["Phaser","UMBRA","UMBRA_STATE"],"formatter":{"quoteStyle":"single"}},
+  "formatter":{"indentStyle":"space","lineWidth":110},
+  "files":{"includes":["src/**","tests/**/*.js"]}
+}

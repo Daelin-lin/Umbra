@@ -1,0 +1,18 @@
+{
+  "_ayuda": "Para reemplazar un placeholder: copia tu PNG a la carpeta indicada y cambia \"enabled\" a true. Tamaños en el README.",
+  "sprites": {
+    "protagonist": { "file": "sprites/protagonist.png", "frameWidth": 16, "frameHeight": 24, "enabled": false },
+    "brother":     { "file": "sprites/brother.png",     "frameWidth": 16, "frameHeight": 24, "enabled": false },
+    "entity_s0":   { "file": "sprites/entity_s0.png",   "frameWidth": 32, "frameHeight": 32, "enabled": false },
+    "entity_s1":   { "file": "sprites/entity_s1.png",   "frameWidth": 32, "frameHeight": 32, "enabled": false },
+    "entity_s2":   { "file": "sprites/entity_s2.png",   "frameWidth": 32, "frameHeight": 32, "enabled": false },
+    "entity_s3":   { "file": "sprites/entity_s3.png",   "frameWidth": 32, "frameHeight": 32, "enabled": false },
+    "entity_s4":   { "file": "sprites/entity_s4.png",   "frameWidth": 32, "frameHeight": 32, "enabled": false }
+  },
+  "backgrounds": {
+    "bg_home":     { "file": "backgrounds/home.png",       "enabled": false },
+    "bg_forest_a": { "file": "backgrounds/forest_calido.png",  "enabled": false },
+    "bg_forest_b": { "file": "backgrounds/forest_sombrio.png", "enabled": false },
+    "bg_sanct":    { "file": "backgrounds/sanctuary.png",  "enabled": false }
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "normal": [
+    {
+      "version": "current",
+      "menuMs": 1194.2000000029802,
+      "menuRequests": 28,
+      "frames": 242,
+      "calls": null,
+      "renderer": 2,
+      "fps": 60.25296285221613,
+      "p95": 16.900000005960464,
+      "distance": 249.0333333333341,
+      "stepMs": 0.7173553718761965,
+      "depthRequests": 189
+    },
+    {
+      "version": "current",
+      "menuMs": 550.0999999940395,
+      "menuRequests": 28,
+      "frames": 241,
+      "calls": null,
+      "renderer": 2,
+      "fps": 60.119240651538114,
+      "p95": 16.900000005960464,
+      "distance": 248.00000000000074,
+      "stepMs": 0.6672199169382514,
+      "depthRequests": 189
+    },
+    {
+      "version": "current",
+      "menuMs": 516.7999999970198,
+      "menuRequests": 28,
+      "frames": 241,
+      "calls": null,
+      "renderer": 2,
+      "fps": 60.147748827038846,
+      "p95": 16.899999991059303,
+      "distance": 248.00000000000074,
+      "stepMs": 0.7012448135253305,
+      "depthRequests": 189
+    },
+    {
+      "version": "current",
+      "menuMs": 517,
+      "menuRequests": 28,
+      "frames": 241,
+      "calls": null,
+      "renderer": 2,
+      "fps": 60.116241362878014,
+      "p95": 16.80000001192093,
+      "distance": 248.00000000000074,
+      "stepMs": 0.6875518671704526,
+      "depthRequests": 189
+    }
+  ],
+  "stress": [
+    {
+      "version": "current",
+      "menuMs": 1098,
+      "menuRequests": 28,
+      "frames": 95,
+      "calls": null,
+      "renderer": 2,
+      "fps": 23.62713887785277,
+      "p95": 62.099999994039536,
+      "distance": 244.90000000000066,
+      "stepMs": 28.417894737657747,
+      "depthRequests": 185
+    },
+    {
+      "version": "current",
+      "menuMs": 556.1000000089407,
+      "menuRequests": 28,
+      "frames": 121,
+      "calls": null,
+      "renderer": 2,
+      "fps": 30.229595023336724,
+      "p95": 54.70000000298023,
+      "distance": 235.60000000000042,
+      "stepMs": 21.326446280745436,
+      "depthRequests": 189
+    },
+    {
+      "version": "current",
+      "menuMs": 523.0999999940395,
+      "menuRequests": 28,
+      "frames": 114,
+      "calls": null,
+      "renderer": 2,
+      "fps": 28.300481604666018,
+      "p95": 55.79999999701977,
+      "distance": 249.0333333333341,
+      "stepMs": 21.671929824770544,
+      "depthRequests": 177
+    },
+    {
+      "version": "current",
+      "menuMs": 636.7999999970198,
+      "menuRequests": 28,
+      "frames": 94,
+      "calls": null,
+      "renderer": 2,
+      "fps": 23.492364981311063,
+      "p95": 67.40000000596046,
+      "distance": 245.93333333333402,
+      "stepMs": 28.997872340076782,
+      "depthRequests": 189
+    }
+  ],
+  "gl": [
+    {
+      "version": "current",
+      "menuMs": 1096.9000000059605,
+      "menuRequests": 28,
+      "frames": 107,
+      "calls": {
+        "bufferSubData": 1284,
+        "blendFunc": 1177,
+        "drawArrays": 1284,
+        "drawElements": 0
+      },
+      "renderer": 2,
+      "fps": 26.636793627084888,
+      "p95": 56.30000001192093,
+      "distance": 241.80000000000058,
+      "stepMs": 24.9439252346197,
+      "depthRequests": 181
+    }
+  ],
+  "micro": [
+    {
+      "coldMs": 1353.2999999970198,
+      "resources": 29,
+      "idle": 3.2999999970197678,
+      "moving": 5.200000002980232,
+      "heap": 5913048,
+      "trail": {
+        "retained": 48,
+        "created": 0
+      }
+    },
+    {
+      "coldMs": 714.7999999970198,
+      "resources": 28,
+      "idle": 1.7999999970197678,
+      "moving": 3,
+      "heap": 5850288,
+      "trail": {
+        "retained": 48,
+        "created": 0
+      }
+    },
+    {
+      "coldMs": 690.1999999880791,
+      "resources": 28,
+      "idle": 1.800000011920929,
+      "moving": 3.1000000089406967,
+      "heap": 5850632,
+      "trail": {
+        "retained": 48,
+        "created": 0
+      }
+    }
+  ]
+}

@@ -1,8 +1,7 @@
 # UMBRA: El pacto de las sombras — demo jugable
 
-RPG 2D de fantasía oscura en **Phaser 3 + JavaScript**. Resolución interna 480×270, escalada proporcionalmente. Duración: 8–12 minutos. Todo el arte y el audio se generan por código (puedes reemplazarlos, ver más abajo).
+RPG 2D de fantasía oscura en **JavaScript**. Resolución interna 480×270, escalada proporcionalmente. Duración: 8–12 minutos. Todo el arte y el audio se generan por código (puedes reemplazarlos, ver más abajo).
 
-> Nombres usados (el guion no los daba, son fáciles de cambiar en `src/data/dialogues.js`): protagonista **Nira**, hermano **Teo**.
 
 ## 1. Cómo ejecutarlo
 

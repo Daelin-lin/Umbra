@@ -2,7 +2,7 @@
 
 > Hackathon Código Facilito x AWS (11–14 dic 2026). Demo jugable de un RPG 2D de fantasía oscura: **cuanto más poder usas, más pierdes de ti**.
 
-**Demo en línea:** umbra.amplifly.app  
+**Demo en línea:** umbra.amplify.app  
 **Video de presentación:** `<PEGA_AQUÍ_EL_ENLACE_AL_VIDEO>`  
 **Equipo:** `<NOMBRES>`
 

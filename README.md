@@ -1,110 +1,113 @@
 # UMBRA: El pacto de las sombras
 
-> Hackathon Código Facilito x AWS (11–14 dic 2026). Demo jugable de un RPG 2D de fantasía oscura: **cuanto más poder usas, más pierdes de ti**.
+> Hackathon Código Facilito x AWS (11–14 dic 2026) · RPG 2D de fantasía oscura donde **cuanto más poder usas, más pierdes de ti**.
 
-**Demo en línea:** [umbra.amplify.app](https://umbra.amplify.app/)  
+## 👉 Juega ahora: [umbra.amplify.app](https://umbra.amplify.app/)
 
-**Equipo:** `<NOMBRES>`
+No necesitas instalar nada: la demo está desplegada en línea con **AWS Amplify Hosting**. Solo abre el enlace en Chrome, Edge o Firefox, de preferencia en computadora con teclado y con el sonido activado.
 
-## Qué es
-
-Nira entra al bosque de las sombras para salvar a su hermano Teo. Una entidad le ofrece magia a cambio de recuerdos. Cada hechizo cuesta un recuerdo y aumenta la corrupción; la entidad crece, la atmósfera cambia y la historia se encamina a uno de **tres finales**. Duración: 8–12 minutos, tres escenarios (hogar, bosque, santuario).
-
-Documentación completa: [Diseño del juego](docs/DISENO.md) · [Despliegue en AWS](docs/DESPLIEGUE_AWS.md) · [Guion del video](docs/GUION_VIDEO.md)
-
-## Uso de AWS
-
-El juego es un sitio estático (HTML + JavaScript + Phaser 3), publicado con servicios de AWS (la demo corre en **AWS Amplify Hosting**):
-
-| Servicio | Para qué se usa |
+|  |  |
 |---|---|
-| **AWS Amplify Hosting** | Aloja y publica el juego (HTML, JavaScript, Phaser 3, assets) con HTTPS y CDN global. Es el enlace de la demo. |
+| **Demo en línea** | https://umbra.amplify.app/ |
 
-Despliegue manual del zip del proyecto, sin servidor propio. Alternativa documentada: S3 + CloudFront. Pasos exactos en [docs/DESPLIEGUE_AWS.md](docs/DESPLIEGUE_AWS.md).
+| **Equipo** | `Gerson Guerrero Hinojosa
+                Aylin Herrera Martinez
+                Dan Eliezer Rosales Salvador` |
 
-Detalles técnicos. RPG 2D en **Phaser 3 + JavaScript**. Resolución interna 480×270, escalada proporcionalmente. Duración: 8–12 minutos. Todo el arte y el audio se generan por código (puedes reemplazarlos, ver más abajo).
+## De qué trata
 
-> Nombres usados (el guion no los daba, son fáciles de cambiar en `src/data/dialogues.js`): protagonista **Nira**, hermano **Teo**.
+Nira entra al bosque de las sombras para salvar a su hermano Teo, enfermo. Una entidad le ofrece magia a cambio de recuerdos. Cada hechizo cuesta un recuerdo y aumenta la **corrupción**: la Sombra crece, la atmósfera se oscurece y la música cambia. Lo que Nira pierde y lo que decide conservar la llevan a uno de **tres finales**.
 
-## 1. Cómo jugar
+- Duración: 8–12 minutos.
+- Tres escenarios: **El hogar** (cálido), **El bosque de las sombras** (pacto y magia) y **El santuario** (la verdad y la confrontación).
+- Diario de recuerdos: los recuerdos perdidos aparecen distorsionados.
+- La Sombra tiene 5 etapas visuales según la corrupción.
+- Música adaptativa: cada escena y cada final tiene su propio tema, y el ambiente cambia con la corrupción.
+- 3 ranuras de guardado independientes, con confirmación al sobrescribir y al borrar.
 
-**No necesitas instalar nada.** La demo ya está desplegada en línea en AWS: solo abre el enlace en tu navegador (Chrome, Edge o Firefox, de preferencia en computadora con teclado):
-
-### 👉 https://umbra.amplify.app
-
-## 2. Controles
+## Controles
 
 | Tecla | Acción |
 |---|---|
 | Flechas / WASD | Mover |
-| E | Interactuar (en diálogos y menús también Espacio / Enter) |
+| E | Interactuar |
+| Enter / Espacio / E | Avanzar diálogos y confirmar en menús |
+| T | Mostrar el texto completo de un diálogo |
 | Q | Magia de sombra (cuesta 1 recuerdo, +1 corrupción) |
 | J / Tab | Diario de recuerdos |
-| Esc | Pausa (guardar, diario, estado de la ruta, sonido) |
-| M | Silenciar / activar sonido |
+| Esc | Pausa: guardar, diario, estado de la ruta, sonido, música (normal/suave/apagada), pistas (guiadas/mínimas) y velocidad del texto |
+| M | Silenciar / activar el sonido |
 
-## 3. Probar los 3 finales sin tocar código
+## Los tres finales
 
-En el menú principal: **Probar finales**. Cargan estados preparados y pasan por el algoritmo real de rutas:
+| # | Final | Cómo se alcanza |
+|---|---|---|
+| 1 | **Una vida prestada** (intermedio) | Cualquier otra combinación |
+| 2 | **La que regresó** (malo) | Corrupción ≥ 5 |
+| 3 | **El último recuerdo** (verdadero) | Vínculo ≥ 4, tres pistas de verdad y romper el pacto |
 
-- **Una vida prestada** (Final 1, intermedio)
-- **La que regresó** (Final 2, malo)
-- **El último recuerdo** (Final 3, verdadero)
+Para verlos sin jugar toda la historia: menú principal → **Probar finales**. Carga estados preparados y los resuelve con el mismo algoritmo que la partida real.
 
-Para conseguirlos jugando:
+### El algoritmo de "cambio de ruta"
 
-- **Final 3:** conserva vínculo ≥ 4 (promesa, canción y foto con Teo; conservar luciérnagas; anclas finales), reúne 3 pistas de verdad (preguntar el precio, tablilla, espejos, luciérnaga oculta) y elige *Romper el pacto*. Mantén la corrupción baja.
-- **Final 2:** usa magia de más (luciérnaga oculta, espejo velado, ofrecer una luciérnaga a la Sombra) hasta llegar a corrupción 5.
-- **Final 1:** cualquier otra combinación.
+La historia es una sola. Las decisiones no ramifican el guion: modifican tres variables (**corrupción**, **vínculo** y **verdad**) y una función pura (`src/systems/RouteSystem.js`) las evalúa en orden de prioridad:
 
-## 4. El algoritmo de "cambio de ruta"
-
-Archivo: `src/systems/RouteSystem.js`. La historia es **una sola**; las decisiones no ramifican el guion, solo modifican tres variables del `GameState` (**corrupción**, **vínculo**, **verdad**). Al final, una función pura las evalúa **en orden de prioridad**:
-
-```js
-resolve(s):
-  1. si corrupción >= 5                           -> "regreso"  (Final 2)
-  2. si vínculo >= 4 Y verdad Y flags.pactBroken  -> "ultimo"   (Final 3)
-  3. en cualquier otro caso                       -> "prestada" (Final 1)
+```
+1. corrupción >= 5                          -> La que regresó
+2. vínculo >= 4 Y verdad Y pacto roto       -> El último recuerdo
+3. cualquier otro caso                      -> Una vida prestada
 ```
 
-- El **orden importa**: la corrupción gana aunque el vínculo sea alto.
-- **Verdad** se activa al sumar 3 pistas (`TRUTH_THRESHOLD`).
-- **Vínculo** sube con las decisiones cálidas (hogar, luciérnagas conservadas, anclas) y baja 1 si pierdes los recuerdos *promesa* o *voz*.
-- **Corrupción** sube 1 con cada hechizo (más extras opcionales). La magia obligatoria (espinas del bosque y sello del santuario) garantiza corrupción mínima 2.
-- `tendency()` usa las mismas variables para devolver *sombra / vínculo / neutra* en tiempo real y emite `routeChanged`; el ambiente y el menú de pausa ("Estado de la ruta") reaccionan a eso.
-- Los umbrales son constantes al inicio del archivo: cámbialas para ajustar la dificultad.
+La corrupción tiene prioridad: la Sombra gana aunque el vínculo sea alto. La misma lógica, en forma de "tendencia", alimenta el ambiente en tiempo real.
 
-Efectos visuales derivados del estado (`GameState.js`): etapa de la entidad (corrupción 0→0, 1→1, 2–3→2, 4→3, 5+→4) y nivel de atmósfera (0 cálido, 1–2 susurros, 3–4 presencia, 5+ sustitución, con música distinta).
+## Uso de AWS
 
-## 5. Estructura
+UMBRA se ejecuta por completo en el navegador, así que solo necesita **alojamiento estático**. Lo publicamos con:
+
+| Servicio | Para qué se usa |
+|---|---|
+| **AWS Amplify Hosting** | Aloja y entrega por HTTPS y CDN el juego (HTML, módulos JavaScript, Phaser 3, fuente y manifest). Despliegue manual de un ZIP, sin servidor propio. |
+
+- Se publica un ZIP mínimo (`index.html`, `src`, `public` y `customHttp.yml`).
+- `customHttp.yml` configura las **cabeceras de seguridad** de Amplify: política de contenido (CSP) que bloquea scripts externos e incrustación, `nosniff`, sin referer y sin permisos de cámara, micrófono o ubicación.
+- Las partidas se guardan en `localStorage` del navegador. El juego no envía partidas ni decisiones por la red.
+- Decidimos no añadir Cognito, API Gateway, Lambda ni DynamoDB porque no hay cuentas ni sincronización que lo justifiquen.
+
+Detalles de costos, procedimiento de publicación y alternativa con S3 + CloudFront: [docs/aws.md](docs/aws.md).
+
+## Tecnologías
+
+- **Phaser 3.90** + JavaScript (módulos ES), resolución interna 480×270 escalada proporcionalmente.
+- Arte pixel art **generado por código** (canvas) y audio **procedural** con WebAudio. No hay archivos de imagen ni de música de terceros.
+- Fuente Press Start 2P (incluida localmente).
+- Pruebas automáticas con Node (reglas, rutas y guardado) y Playwright (navegador y rendimiento) en `tests/`.
+
+## Estructura del proyecto
 
 ```
 index.html
-public/lib/phaser.min.js          Phaser 3.90
-public/assets/manifest.json       reemplazo de sprites y fondos
-src/main.js                       configuración de Phaser
-src/state/GameState.js            estado central + eventos
-src/data/                         memorias, decisiones, finales, diálogos
-src/systems/                      Save, Memory, Decision, Route, Audio, Atmosphere, Entity
-src/art/                          generación procedural de pixel art
-src/scenes/                       Boot, Menu, Slots, Home, Forest, Sanctuary, Ending, UI
+customHttp.yml                  cabeceras de seguridad para Amplify
+public/                         Phaser, fuente y manifest de assets
+src/main.js                     arranque de Phaser
+src/state/GameState.js          estado central y eventos
+src/data/                       memorias, decisiones, finales y diálogos
+src/systems/                    guardado, memorias, decisiones, ruta, audio, atmósfera, entidad
+src/art/                        generación procedural de sprites y escenarios
+src/scenes/                     Boot, Menú, Ranuras, Hogar, Bosque, Santuario, Final, Interfaz
+tests/                          pruebas de Node y Playwright
+docs/                           documentación técnica
+specs/                          especificación y plan del proyecto
 ```
 
-Guardado: 3 ranuras independientes en `localStorage` (`umbra_slot_1..3`), con confirmación al sobrescribir y al borrar. Depuración: en la consola, `UMBRA_STATE` expone el estado.
+## Documentación
 
-## 6. Reemplazar los sprites y fondos
+| Documento | Contenido |
+|---|---|
+| [docs/hackathon-guide.md](docs/hackathon-guide.md) | Guía para el jurado: demo, recorridos comprobados, métricas y preguntas frecuentes |
+| [docs/code-guide.md](docs/code-guide.md) | Recorrido por el código, de la tecla al final, con diagramas y puntos de mantenimiento |
+| [docs/aws.md](docs/aws.md) | Publicación en AWS, costos y procedimiento |
+| [docs/prueba-jugadores.md](docs/prueba-jugadores.md) | Guía para sesiones de prueba con jugadores nuevos |
 
-1. Copia tu PNG a la carpeta indicada en `public/assets/manifest.json`.
-2. Cambia `"enabled": false` a `true` para ese elemento.
 
-Tamaños (sin espacio entre cuadros):
-
-| Elemento | Imagen | Cuadros |
-|---|---|---|
-| `protagonist`, `brother` | 64×96 | 4 columnas × 4 filas de 16×24. Columnas: reposo / paso A / paso B / respiración. Filas: abajo / izquierda / derecha / arriba |
-| `entity_s0` … `entity_s4` | 64×32 | 2 cuadros de 32×32 (una por etapa) |
-| `bg_home`, `bg_sanct` | 480×270 | — |
-| `bg_forest_a` (cálido), `bg_forest_b` (sombrío) | 960×270 | — |
-
-Los fondos del bosque se mezclan según la corrupción, así que conserva el mismo encuadre en ambos.
+## Créditos
+Hecho con Phaser 3 para el hackathon de Código Facilito x AWS.

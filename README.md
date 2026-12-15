@@ -10,8 +10,8 @@ No necesitas instalar nada: la demo está desplegada en línea con **AWS Amplify
 |---|---|
 | **Demo en línea** | https://umbra.amplify.app/ |
 
-| **Equipo** | `Gerson Guerrero Hinojosa
-                Aylin Herrera Martinez
+| **Equipo** | `Gerson Guerrero Hinojosa - 
+                Aylin Herrera Martinez - 
                 Dan Eliezer Rosales Salvador` |
 
 ## De qué trata
